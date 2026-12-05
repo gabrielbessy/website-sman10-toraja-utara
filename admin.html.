@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Admin - SMAN 10 Toraja Utara</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eaf1f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.login {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  width: 330px;
+  box-shadow: 0 5px 25px #0002;
+}
+h2 { color: #123b68; text-align: center; }
+p { text-align: center; color: #667; }
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 14px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+input { border: 1px solid #ccd5df; }
+button {
+  border: 0;
+  background: #123b68;
+  color: white;
+  cursor: pointer;
+}
+#pesan { font-size: 13px; color: #b42318; }
+</style>
+</head>
+<body>
+
+<div class="login">
+  <h2>LOGIN ADMIN</h2>
+  <p>UPT SMAN 10 Toraja Utara</p>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Email administrator" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button type="submit" id="btnLogin">Masuk</button>
+  </form>
+
+  <p id="pesan"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const form = document.getElementById("loginForm");
+const pesan = document.getElementById("pesan");
+const btn = document.getElementById("btnLogin");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  btn.disabled = true;
+  btn.textContent = "Memeriksa...";
+  pesan.textContent = "";
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    pesan.textContent = "Login gagal: " + error.message;
+    btn.disabled = false;
+    btn.textContent = "Masuk";
+    return;
+  }
+
+  window.location.href = "dashboard.html";
+});
+</script>
+
+</body>
+</html>
